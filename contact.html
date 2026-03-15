@@ -3,7 +3,6 @@
 <head>
 <title>Contact</title>
 <link rel="stylesheet" href="style.css">
-<script src="script.js"></script>
 </head>
 
 <body>
@@ -16,6 +15,7 @@
 <li><a href="index.html">Home</a></li>
 <li><a href="about.html">About</a></li>
 <li><a href="contact.html">Contact</a></li>
+<li><a href="submissions.html">Submissions</a></li>
 </ul>
 
 </nav>
@@ -28,13 +28,13 @@
 
 <div class="contact-box">
 
-<form name="contactForm" onsubmit="return validateForm()">
+<form name="contactForm" onsubmit="return validateForm();">
 
-<input type="text" name="name" placeholder="Enter your name">
+<input type="text" id="name" placeholder="Enter your name" required>
 
-<input type="email" name="email" placeholder="Enter your email">
+<input type="email" id="email" placeholder="Enter your email" required>
 
-<textarea name="message" placeholder="Enter your message"></textarea>
+<textarea id="message" placeholder="Enter your message" required></textarea>
 
 <button type="submit">Send Message</button>
 
@@ -43,6 +43,8 @@
 </div>
 
 </section>
+
+<script src="script.js"></script>
 
 </body>
 </html>

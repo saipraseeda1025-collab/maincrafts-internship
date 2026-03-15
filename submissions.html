@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Submissions</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.submission-section{
+padding:50px;
+text-align:center;
+}
+
+.submission-table{
+width:70%;
+margin:auto;
+border-collapse:collapse;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Header Blue */
+.submission-table th{
+background:#1976d2;
+color:white;
+padding:12px;
+}
+
+/* Table rows */
+.submission-table td{
+padding:12px;
+border-bottom:1px solid #ddd;
+}
+
+/* Light blue hover */
+.submission-table tr:hover{
+background:#e3f2fd;
+}
+
+/* Optional border */
+.submission-table{
+border:1px solid #1976d2;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<nav class="navbar">
+
+<div class="logo">MainCrafts</div>
+
+<ul class="menu">
+
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="submissions.html">Submissions</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+
+<section class="submission-section">
+
+<h1>Contact Submissions</h1>
+
+<table class="submission-table">
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Message</th>
+</tr>
+
+<tbody id="submissionList"></tbody>
+
+</table>
+
+</section>
+
+
+<script>
+
+let contacts = JSON.parse(localStorage.getItem("contacts")) || [];
+
+let table = document.getElementById("submissionList");
+
+contacts.forEach(function(contact){
+
+let row = document.createElement("tr");
+
+row.innerHTML =
+"<td>"+contact.name+"</td>"+
+"<td>"+contact.email+"</td>"+
+"<td>"+contact.message+"</td>";
+
+table.appendChild(row);
+
+});
+
+</script>
+
+
+</body>
+</html>
